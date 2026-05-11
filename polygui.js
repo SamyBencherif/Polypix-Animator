@@ -361,12 +361,15 @@ class Button {
   {
     var h = this.getHeight();
     var w = this.getWidth();
+
+    const down = this.getHover() && mouseIsPressed;
+
     if (this.selected) fill(50);
-    else if (this.getHover() && mouseIsPressed) fill(200);
+    else if (down) fill(200);
     else if (this.getHover()) fill(170);
     else fill(150); 
     stroke(this.selected ? 255 : 0); strokeWeight(1);
-    rect(this.x,this.y,w-(this.selected?1:0),h-(this.selected?1:0));
+    rect(this.x,this.y+down,w-(this.selected?1:0),h-(this.selected?1:0)-down);
 
     if (this.selected)
     {
@@ -378,9 +381,9 @@ class Button {
       {fill(0); stroke(0,0,0,100); strokeWeight(1);}
     textSize(h-8);
     textAlign(LEFT, TOP);
-    text(this.label, this.x+4, this.y+4);
+    text(this.label, this.x+4, this.y+4+down);
     
-    if (!this.selected)
+    if (!this.selected && !down)
     {
       var accentY = this.y+this.getHeight()-3;
       fill(0,0,0,100); noStroke();
