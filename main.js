@@ -1,6 +1,20 @@
+let isPlaying = false;
+
 function windowResized()
 {
   resizeCanvas(windowWidth, windowHeight);
+}
+
+function playPauseAction()
+{
+  const targetIsPlaying = polygui.playPause.label.trim() == "Play (p)";
+
+  if (targetIsPlaying)
+    polygui.playPause.label = "   Pause (p)  ";
+  else
+    polygui.playPause.label = "   Play (p)  ";
+
+  isPlaying = targetIsPlaying;
 }
 
 function setup() {
@@ -30,6 +44,9 @@ function setup() {
     ], 3
   );
   polygui.add(polygui.toolSelect);
+
+  polygui.playPause = new Button("   Play (p)  ", playPauseAction, 330, 5);
+  polygui.add(polygui.playPause);
   
   polygui.add(new Canvas(5, 70, windowWidth-115, windowHeight-75-50));
   
@@ -52,6 +69,17 @@ function draw() {
   background(80);
   polygui.draw();
 }
+
+function animLoop()
+{
+  if (isPlaying)
+  {
+    polyscene.gotoFrame((polyscene.index+1) % polyscene.frames.length);
+  }
+  setTimeout(animLoop, 1000/12);
+}
+
+animLoop();
 
 function keyPressed()
 {
@@ -112,6 +140,11 @@ function keyPressed()
     // pull color from selected shape
     var [r,g,b] = polyscene.getSelectedPoly()[0].color;
     polygui.colorSelector.setRGB(r,g,b);
+  }
+
+  if (key == "p")
+  {
+    playPauseAction();
   }
   
   /*              EXPORTERS         */
