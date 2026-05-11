@@ -1,0 +1,58 @@
+---Done---
+
+(0) Fix add sorting
+
+
+---Prioritized---
+
+(1) G/R/S hotkeys and movement
+makes it easier to make complicated movements
+
+(2) pivot point / cursor
+gives more control when rotating
+
+(3) copy/paste shapes
+(manually)
+helps create symmetrical details like eyes
+
+(4) guide-lines
+lots of animations will be based of some ground position
+
+(5) onion skin
+although we can duplicate frames, this helps keep track of motion
+
+(6) hide vertices
+(cannot be done without feature)
+helps with walk-cycle and body animations
+
+---Other---
+
+set background color
+
+send backward/forward
+
+"selection brush" (like circle select in blender)
+
+basic view-port transforms
+no one wants a finite canvas
+
+join vertices 
+(can be done manually kind of)
+
+seperate vertices 
+(can be done via delete+add kind off)
+
+copy/paste colors
+help to recolor across frames, or to match existing colors
+
+1-level of undo in polyscene.current()
+prevents data loss when something accidental happens
+
+export data
+gives the program purpose
+
+user manual
+obviously needed at some point
+
+wireframe/semi-transparent view
+this would pair well with onion skin as well as help track sorting issues
