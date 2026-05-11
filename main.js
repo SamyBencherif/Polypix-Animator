@@ -7,14 +7,8 @@ function windowResized()
 
 function playPauseAction()
 {
-  const targetIsPlaying = polygui.playPause.label.trim() == "Play (p)";
-
-  if (targetIsPlaying)
-    polygui.playPause.label = "   Pause (p)  ";
-  else
-    polygui.playPause.label = "   Play (p)  ";
-
-  isPlaying = targetIsPlaying;
+  isPlaying = !isPlaying;
+  polygui.playPause.selected = isPlaying;
 }
 
 function setup() {
