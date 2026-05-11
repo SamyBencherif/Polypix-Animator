@@ -16,6 +16,9 @@ const polyscene = {
     [],
   ],
   index: 0,
+  previous: ()=>{
+    if (polyscene.index) return polyscene.frames[polyscene.index-1]; else return [];
+  },
   current: ()=>polyscene.frames[polyscene.index],
   getSelected: ()=>{
     var selected = [];

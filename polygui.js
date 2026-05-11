@@ -424,6 +424,27 @@ class Canvas {
     this.graphics.rect(0,0,this.w,this.h);
     
     var s =  3;
+
+    if (onionSkin)
+    {
+      for (var polygon of polyscene.previous())
+      {
+        this.graphics.noStroke();
+        this.graphics.fill(polygon.color);
+        
+        // draw fill shape
+        if (polygui.mode != WIRE_MODE)
+        {
+          this.graphics.beginShape();
+          loadVertices(this.graphics, polygon.points);
+          this.graphics.endShape(CLOSE);
+        }
+      }
+
+      this.graphics.fill(255, 200);
+      this.graphics.noStroke();
+      this.graphics.rect(0,0,this.w,this.h);
+    }
     
     for (var polygon of polyscene.current())
     {

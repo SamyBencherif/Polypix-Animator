@@ -1,4 +1,5 @@
 let isPlaying = false;
+let onionSkin = false;
 
 function windowResized()
 {
@@ -9,6 +10,12 @@ function playPauseAction()
 {
   isPlaying = !isPlaying;
   polygui.playPause.selected = isPlaying;
+}
+
+function onionSkinAction()
+{
+  onionSkin = !onionSkin;
+  polygui.onionSkin.selected = onionSkin;
 }
 
 function setup() {
@@ -42,6 +49,9 @@ function setup() {
   polygui.playPause = new Button("   Play (p)  ", playPauseAction, 330, 5);
   polygui.add(polygui.playPause);
   
+  polygui.onionSkin = new Button("   Onion Skin   ", onionSkinAction, 330, 25);
+  polygui.add(polygui.onionSkin);
+
   polygui.add(new Canvas(5, 70, windowWidth-115, windowHeight-75-50));
   
   polygui.frames = new RadioGroup(
